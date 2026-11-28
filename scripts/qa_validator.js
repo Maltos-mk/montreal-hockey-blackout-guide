@@ -620,10 +620,20 @@ caTeamSlugs.forEach(slug => {
 });
 allHtmlFiles.forEach(file => {
   const html = fs.readFileSync(file, 'utf-8');
+  if (html.includes('${t.slug}')) {
+    console.error(`\n❌ QA FAILED: ${path.relative(buildDir, file)} contains literal \${t.slug} string that crawlers will parse as a 404 URL.`);
+    process.exit(1);
+  }
   for (const m of html.matchAll(/href="(\/game\/[^"]+)"/g)) {
     const relPath = m[1].split('?')[0].split('#')[0];
-    if (!fs.existsSync(path.join(buildDir, relPath, 'index.html'))) {
+    const targetPath = path.join(buildDir, relPath, 'index.html');
+    if (!fs.existsSync(targetPath)) {
       console.error(`\n❌ QA FAILED: ${path.relative(buildDir, file)} has broken internal link ${m[1]}`);
+      process.exit(1);
+    }
+    const targetHtml = fs.readFileSync(targetPath, 'utf-8');
+    if (targetHtml.includes('noindex, follow') || targetHtml.includes('http-equiv="refresh"')) {
+      console.error(`\n❌ QA FAILED: ${path.relative(buildDir, file)} links to expired noindex/redirect stub ${m[1]}`);
       process.exit(1);
     }
   }

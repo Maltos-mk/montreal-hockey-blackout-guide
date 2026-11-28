@@ -462,7 +462,20 @@ teamDatasets.forEach(d => {
 
 const primeGamesSorted = Array.from(primeMap.values()).sort((a, b) => new Date(a.iso) - new Date(b.iso));
 
-const primeRowsHtml = primeGamesSorted.map((pg, idx) => `
+const primeNowMs = Date.now();
+const primeRowsHtml = primeGamesSorted.map((pg, idx) => {
+  const diffDays = (primeNowMs - new Date(pg.iso).getTime()) / (1000 * 60 * 60 * 24);
+  const isActive = diffDays <= 7;
+  const matchupHtml = isActive
+    ? `<a href="${pg.gameUrl}" class="font-bold text-white hover:text-rose-400 hover:underline flex items-center gap-1.5">
+        <span>${pg.awayName} @ ${pg.homeName}</span>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-500"></i>
+      </a>`
+    : `<span class="font-bold text-slate-300 flex items-center gap-1.5">${pg.awayName} @ ${pg.homeName}</span>`;
+  const statusHtml = isActive
+    ? `<a href="${pg.gameUrl}" class="text-xs font-semibold text-emerald-400 hover:underline">No Blackouts &rarr;</a>`
+    : `<span class="text-xs font-medium text-slate-500">Concluded</span>`;
+  return `
   <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
     <td class="py-3 px-4 font-teko text-base text-slate-400 text-center">${idx + 1}</td>
     <td class="py-3 px-4 whitespace-nowrap">
@@ -470,20 +483,18 @@ const primeRowsHtml = primeGamesSorted.map((pg, idx) => `
       <div class="text-[11px] text-slate-400">${pg.time}</div>
     </td>
     <td class="py-3 px-4">
-      <a href="${pg.gameUrl}" class="font-bold text-white hover:text-rose-400 hover:underline flex items-center gap-1.5">
-        <span>${pg.awayName} @ ${pg.homeName}</span>
-        <i class="fa-solid fa-chevron-right text-[9px] text-slate-500"></i>
-      </a>
+      ${matchupHtml}
       <div class="text-[11px] text-slate-400">${pg.venue}</div>
     </td>
     <td class="py-3 px-4">
       <span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">Prime Video</span>
     </td>
     <td class="py-3 px-4 text-right">
-      <a href="${pg.gameUrl}" class="text-xs font-semibold text-emerald-400 hover:underline">No Blackouts &rarr;</a>
+      ${statusHtml}
     </td>
   </tr>
-`).join('\n');
+`;
+}).join('\n');
 
 const primeBodyHtml = `
   <section class="bg-slate-900 border border-sky-500/30 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">

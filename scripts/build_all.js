@@ -282,10 +282,12 @@ const explainerSlugs = [
   'how-blackouts-work',
   'tsn-hockey-blackout-rules'
 ];
+const explainersMtimeIso = fs.statSync('scripts/build_explainers.js').mtime.toISOString().split('T')[0];
 explainerSlugs.forEach(slug => {
+  const lastmod = slug === 'prime-hockey-schedule-canada' ? buildDateIso : explainersMtimeIso;
   masterSitemap += `  <url>
     <loc>https://hockeyblackouts.ca/${slug}/</loc>
-    <lastmod>${buildDateIso}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>\n`;

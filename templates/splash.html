@@ -497,17 +497,23 @@
         const localTeams = CA_TEAMS.filter(t => t.regions.includes(regionVal));
         const oomTeams = CA_TEAMS.filter(t => !t.regions.includes(regionVal));
 
-        const localCards = localTeams.map(t => `
-          <a href="/${t.slug}/" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 hover:border-emerald-400 transition">
+        const localCards = localTeams.map(t => {
+          const teamHref = '/' + t.slug + '/';
+          return `
+          <a href="${teamHref}" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 hover:border-emerald-400 transition">
             <div>
               <span class="font-bold text-slate-900 dark:text-white">${t.name}</span>
               <span class="block text-[11px] text-slate-600 dark:text-slate-300">In-Market • Watch regional games on <strong>${t.net}</strong></span>
             </div>
             <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">View Schedule &rarr;</span>
           </a>
-        `).join('');
+        `;
+        }).join('');
 
-        const oomList = oomTeams.map(t => `<a href="/${t.slug}/" class="underline font-semibold hover:text-teamPrimary">${t.name}</a>`).join(', ');
+        const oomList = oomTeams.map(t => {
+          const teamHref = '/' + t.slug + '/';
+          return `<a href="${teamHref}" class="underline font-semibold hover:text-teamPrimary">${t.name}</a>`;
+        }).join(', ');
 
         statusBox.className = 'mt-4 p-4 rounded-xl border text-xs sm:text-sm space-y-3 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/50 text-emerald-950 dark:text-emerald-200';
         statusBox.innerHTML = `

@@ -477,7 +477,9 @@ dataFiles.forEach(({ meta, file }) => {
     const recentCardsHtml = recentGames.map(rg => {
       const origIdx = data.schedule.findIndex(orig => orig.id === rg.id);
       const gameNum = origIdx + 1;
-      const gameUrl = getGamePath(rg, team.id);
+      const diffDays = (now.getTime() - new Date(rg.iso).getTime()) / (1000 * 60 * 60 * 24);
+      const isGamePageActive = diffDays <= 7;
+      const gameUrl = isGamePageActive ? getGamePath(rg, team.id) : null;
       const fullMatchup = getFullMatchup(team.name, rg.vs, rg.opp);
       const isNational = rg.typeEN === 'national' || rg.typeEN === 'prime_wednesday';
       const coverageLabel = isNational ? 'National' : 'Regional';
@@ -487,6 +489,19 @@ dataFiles.forEach(({ meta, file }) => {
       const broadcastEN = rg.netEN || 'Sportsnet';
       const broadcastFR = rg.netFR && rg.netFR !== 'None' ? ` / ${rg.netFR}` : '';
 
+      const titleHtml = gameUrl
+        ? `<a href="${gameUrl}" class="font-bold text-sm text-slate-900 dark:text-white hover:text-teamPrimary transition flex items-center gap-1 group">
+              <span class="group-hover:underline">${rg.vs}</span>
+              <i class="fa-solid fa-chevron-right text-[8px] text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+            </a>`
+        : `<span class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1">${rg.vs}</span>`;
+
+      const actionHtml = gameUrl
+        ? `<a href="${gameUrl}" class="text-[11px] font-semibold text-teamPrimary hover:underline flex items-center gap-1">
+              <span>Breakdown &rarr;</span>
+            </a>`
+        : `<span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">Concluded</span>`;
+
       return `
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2 text-xs">
           <div>
@@ -494,17 +509,12 @@ dataFiles.forEach(({ meta, file }) => {
               <span class="font-teko text-base font-bold text-slate-600 dark:text-slate-300">#${gameNum}</span>
               <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${coverageClass}">${coverageLabel}</span>
             </div>
-            <a href="${gameUrl}" class="font-bold text-sm text-slate-900 dark:text-white hover:text-teamPrimary transition flex items-center gap-1 group">
-              <span class="group-hover:underline">${rg.vs}</span>
-              <i class="fa-solid fa-chevron-right text-[8px] text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
-            </a>
+            ${titleHtml}
             <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 truncate" title="${fullMatchup}">${rg.date}</div>
           </div>
           <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
             <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300">${broadcastEN}${broadcastFR}</span>
-            <a href="${gameUrl}" class="text-[11px] font-semibold text-teamPrimary hover:underline flex items-center gap-1">
-              <span>Breakdown &rarr;</span>
-            </a>
+            ${actionHtml}
           </div>
         </div>`;
     }).join('');
