@@ -270,6 +270,12 @@ function getGameUrl(g) {
   const homeSlug = slugifyCity(homeCity);
   const awaySlug = slugifyCity(awayCity);
   const parsedIso = g.iso ? new Date(g.iso) : null;
+  if (parsedIso && !Number.isNaN(parsedIso.getTime())) {
+    const diffDays = (Date.now() - parsedIso.getTime()) / (1000 * 60 * 60 * 24);
+    if (diffDays > 7) {
+      return '#scheduleTableBody';
+    }
+  }
   const datePrefix = parsedIso && !Number.isNaN(parsedIso.getTime())
     ? ET_DATE_FMT.format(parsedIso)
     : (g.iso ? g.iso.split('T')[0] : g.date);
