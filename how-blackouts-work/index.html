@@ -48,7 +48,7 @@
       "description": "Why is your NHL game blacked out tonight? Run our instant diagnostic to detect false ISP glitches vs. regional broadcast walls across all Canadian teams.",
       "url": "https://hockeyblackouts.ca/how-blackouts-work/",
       "datePublished": "2026-10-01",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-02",
       "author": {
         "@type": "Organization",
         "name": "HockeyBlackouts.ca",
@@ -175,7 +175,7 @@
       <span>/</span>
       <span class="text-slate-200 font-semibold">Blackout Diagnostic & Rules</span>
     </div>
-    <span class="text-[11px] text-slate-400" data-freshness="verified-date">Verified for 2026–27 Season • Updated Nov 30, 2026</span>
+    <span class="text-[11px] text-slate-400" data-freshness="verified-date">Verified for 2026–27 Season • Updated Dec 2, 2026</span>
   </nav>
 
   <!-- Main Content -->
@@ -620,7 +620,7 @@
     if (!btn) return;
 
     var detectedData = null;
-    var UPCOMING_MATCHES = {"MTL":{"id":"MTL","name":"Montreal Canadiens","nickname":"Habs","dir":"montreal","primaryColor":"#AF1E2D","date":"Mon, Nov 30, 2026","time":"9:30 PM","vs":"@ Mammoth","opp":"UTA","oppName":"Utah Mammoth","venue":"Delta Center","netEN":"TSN2","netFR":"RDS","typeEN":"regional","isToday":true},"OTT":{"id":"OTT","name":"Ottawa Senators","nickname":"Sens","dir":"ottawa","primaryColor":"#c52032","date":"Mon Nov 30 2026","time":"1:00 PM","vs":"@ Predators","opp":"NSH","oppName":"Nashville Predators","venue":"Bridgestone Arena","netEN":"TSN5","netFR":"RDS","typeEN":"regional","isToday":true},"TOR":{"id":"TOR","name":"Toronto Maple Leafs","nickname":"Leafs","dir":"toronto","primaryColor":"#00205B","date":"Mon, Nov 30, 2026","time":"7:30 PM","vs":"vs Flyers","opp":"PHI","oppName":"Philadelphia Flyers","venue":"Scotiabank Arena","netEN":"SN+","netFR":"—","typeEN":"national","isToday":true},"WPG":{"id":"WPG","name":"Winnipeg Jets","nickname":"Jets","dir":"winnipeg","primaryColor":"#041E42","date":"Mon Nov 30 2026","time":"7:30 PM","vs":"vs Blackhawks","opp":"CHI","oppName":"Chicago Blackhawks","venue":"Canada Life Centre","netEN":"SN+","netFR":"—","typeEN":"national","isToday":false},"EDM":{"id":"EDM","name":"Edmonton Oilers","nickname":"Oilers","dir":"edmonton","primaryColor":"#041E42","date":"Tue Dec 1 2026","time":"8:00 PM","vs":"vs Sabres","opp":"BUF","oppName":"Buffalo Sabres","venue":"Rogers Place","netEN":"Sportsnet Ontario, Sportsnet One","netFR":"TVA Sports 2","typeEN":"national","isToday":false},"CGY":{"id":"CGY","name":"Calgary Flames","nickname":"Flames","dir":"calgary","primaryColor":"#C8102E","date":"Tue Dec 1 2026","time":"7:00 PM","vs":"@ Red Wings","opp":"DET","oppName":"Detroit Red Wings","venue":"Little Caesars Arena","netEN":"Sportsnet West","netFR":"—","typeEN":"regional","isToday":false},"VAN":{"id":"VAN","name":"Vancouver Canucks","nickname":"Canucks","dir":"vancouver","primaryColor":"#00205B","date":"Tue Dec 1 2026","time":"7:00 PM","vs":"@ Capitals","opp":"WSH","oppName":"Washington Capitals","venue":"Capital One Arena","netEN":"Sportsnet Pacific","netFR":"—","typeEN":"regional","isToday":false}};
+    var UPCOMING_MATCHES = {"MTL":{"id":"MTL","name":"Montreal Canadiens","nickname":"Habs","dir":"montreal","primaryColor":"#AF1E2D","date":"Wed, Dec 2, 2026","time":"7:30 PM","vs":"vs Lightning","opp":"TBL","oppName":"Tampa Bay Lightning","venue":"Centre Bell","netEN":"Prime Video","netFR":"Prime Video","typeEN":"national","isToday":true},"OTT":{"id":"OTT","name":"Ottawa Senators","nickname":"Sens","dir":"ottawa","primaryColor":"#c52032","date":"Thu Dec 3 2026","time":"7:00 PM","vs":"vs Devils","opp":"NJD","oppName":"New Jersey Devils","venue":"Canadian Tire Centre","netEN":"TSN5","netFR":"RDS","typeEN":"regional","isToday":false},"TOR":{"id":"TOR","name":"Toronto Maple Leafs","nickname":"Leafs","dir":"toronto","primaryColor":"#00205B","date":"Thu, Dec 3, 2026","time":"7:00 PM","vs":"vs Panthers","opp":"FLA","oppName":"Florida Panthers","venue":"Scotiabank Arena","netEN":"TSN4","netFR":"TVA Sports","typeEN":"regional","isToday":false},"WPG":{"id":"WPG","name":"Winnipeg Jets","nickname":"Jets","dir":"winnipeg","primaryColor":"#041E42","date":"Wed Dec 2 2026","time":"9:30 PM","vs":"@ Mammoth","opp":"UTA","oppName":"Utah Mammoth","venue":"Delta Center","netEN":"TSN3","netFR":"—","typeEN":"regional","isToday":false},"EDM":{"id":"EDM","name":"Edmonton Oilers","nickname":"Oilers","dir":"edmonton","primaryColor":"#041E42","date":"Thu Dec 3 2026","time":"8:00 PM","vs":"vs Capitals","opp":"WSH","oppName":"Washington Capitals","venue":"Rogers Place","netEN":"Sportsnet","netFR":"TVA Sports 2","typeEN":"national","isToday":false},"CGY":{"id":"CGY","name":"Calgary Flames","nickname":"Flames","dir":"calgary","primaryColor":"#C8102E","date":"Thu Dec 3 2026","time":"8:00 PM","vs":"vs Sabres","opp":"BUF","oppName":"Buffalo Sabres","venue":"Scotiabank Saddledome","netEN":"Sportsnet One","netFR":"—","typeEN":"national","isToday":false},"VAN":{"id":"VAN","name":"Vancouver Canucks","nickname":"Canucks","dir":"vancouver","primaryColor":"#00205B","date":"Fri Dec 4 2026","time":"9:00 PM","vs":"vs Sabres","opp":"BUF","oppName":"Buffalo Sabres","venue":"Rogers Arena","netEN":"Sportsnet","netFR":"TVA Sports","typeEN":"national","isToday":false}};
 
     var TEAM_DATA = {
       'MTL': {
