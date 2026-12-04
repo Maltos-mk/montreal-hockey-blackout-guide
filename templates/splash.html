@@ -293,28 +293,100 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {{SPLASH_UPCOMING_MATCHUPS_HTML}}
         </div>
+        <script id="upcoming-matchups-data" type="application/json">{{SPLASH_UPCOMING_MATCHUPS_JSON}}</script>
         <script>
           (function() {
-            var now = Date.now();
-            var expiry = 3.5 * 60 * 60 * 1000;
-            var cards = document.querySelectorAll('.matchup-card[data-timestamp]');
-            var visibleCount = 0;
-            cards.forEach(function(card) {
-              var ts = parseInt(card.getAttribute('data-timestamp'), 10);
-              if (ts && (now - ts) > expiry) {
-                card.remove();
-              } else if (visibleCount >= 6) {
-                card.remove();
-              } else {
-                visibleCount++;
+            var expiryMs = 3.5 * 60 * 60 * 1000;
+            var maxCards = 6;
+            var grid = document.querySelector('section[data-section="upcoming-matchups"] .grid');
+            var dataEl = document.getElementById('upcoming-matchups-data');
+            var matchups = [];
+            try {
+              matchups = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+            } catch (e) {
+              matchups = [];
+            }
+
+            function esc(str) {
+              return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+            }
+
+            function renderCard(item) {
+              return ''
+                + '<div class="matchup-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition flex flex-col justify-between gap-3" data-timestamp="' + esc(item.ts) + '">'
+                + '  <div>'
+                + '    <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">'
+                + '      <span>' + esc(item.dateTime) + '</span>'
+                + '      <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-teamPrimary dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/50">' + esc(item.net) + '</span>'
+                + '    </div>'
+                + '    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">' + esc(item.title) + '</h3>'
+                + '    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="fa-solid fa-location-dot text-[11px] mr-1"></i>' + esc(item.venue) + '</div>'
+                + '  </div>'
+                + '  <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">'
+                + '    <a href="/' + esc(item.teamDir) + '/" class="font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1">'
+                + '      <i class="fa-solid fa-shield-halved text-[11px]"></i> ' + esc(item.teamName)
+                + '    </a>'
+                + '    <a href="' + esc(item.gameUrl) + '" class="font-bold text-teamPrimary dark:text-rose-400 hover:underline flex items-center gap-1">'
+                + '      <span>Can I Watch? &rarr;</span>'
+                + '    </a>'
+                + '  </div>'
+                + '</div>';
+            }
+
+            var lastRenderedKey = null;
+
+            function refreshUpcomingMatchups() {
+              if (!grid) return;
+              var now = Date.now();
+              if (matchups.length > 0) {
+                var active = [];
+                for (var i = 0; i < matchups.length && active.length < maxCards; i++) {
+                  var item = matchups[i];
+                  if (item && typeof item.ts === 'number' && (now - item.ts) <= expiryMs) {
+                    active.push(item);
+                  }
+                }
+                var nextKey = active.map(function(it) { return it.gameUrl + '@' + it.ts; }).join('|');
+                if (nextKey === lastRenderedKey) return;
+                lastRenderedKey = nextKey;
+
+                if (active.length === 0) {
+                  grid.innerHTML = '<div class="col-span-full bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">No upcoming Canadian matchups in this window. Select a team above to view its full 84-game schedule.</div>';
+                } else {
+                  grid.innerHTML = active.map(renderCard).join('\n');
+                }
+                return;
               }
-            });
-            if (visibleCount === 0) {
-              var grid = document.querySelector('section[data-section="upcoming-matchups"] .grid');
-              if (grid) {
+
+              // Fallback if JSON buffer is unavailable
+              var cards = grid.querySelectorAll('.matchup-card[data-timestamp]');
+              var visibleCount = 0;
+              cards.forEach(function(card) {
+                var ts = parseInt(card.getAttribute('data-timestamp'), 10);
+                if (ts && (now - ts) > expiryMs) {
+                  card.remove();
+                } else if (visibleCount >= maxCards) {
+                  card.remove();
+                } else {
+                  visibleCount++;
+                }
+              });
+              if (visibleCount === 0) {
                 grid.innerHTML = '<div class="col-span-full bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">No upcoming Canadian matchups in this window. Select a team above to view its full 84-game schedule.</div>';
               }
             }
+
+            refreshUpcomingMatchups();
+            document.addEventListener('visibilitychange', function() {
+              if (!document.hidden) refreshUpcomingMatchups();
+            });
+            window.addEventListener('pageshow', refreshUpcomingMatchups);
+            window.addEventListener('focus', refreshUpcomingMatchups);
+            setInterval(refreshUpcomingMatchups, 60 * 1000);
           })();
         </script>
       </section>

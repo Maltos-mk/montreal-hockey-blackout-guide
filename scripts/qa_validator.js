@@ -139,6 +139,9 @@ function validateHtml(filePath, site = 'ca') {
     if (!content.includes('data-section="upcoming-matchups"')) {
       errors.push('Splash page is missing upcoming matchups spotlight section (data-section="upcoming-matchups").');
     }
+    if (!content.includes('id="upcoming-matchups-data"')) {
+      errors.push('Splash page is missing embedded upcoming-matchups-data JSON buffer for client-side rollover.');
+    }
     if (!content.includes('<main>')) {
       errors.push('Splash page is missing <main> landmark.');
     }

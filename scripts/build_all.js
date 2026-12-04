@@ -153,11 +153,22 @@ teams.forEach(team => {
   });
 });
 
-const sortedUpcoming = Array.from(allUniqueUpcoming.values())
-  .sort((a, b) => a.timestamp - b.timestamp)
-  .slice(0, 35); // Prerender ~10-14 days of matchups so client-side expiry never leaves the grid empty between rebuilds
+const sortedUpcomingAll = Array.from(allUniqueUpcoming.values())
+  .sort((a, b) => a.timestamp - b.timestamp);
 
-const splashUpcomingHtml = sortedUpcoming.map(item => `
+const sortedUpcomingStatic = sortedUpcomingAll.slice(0, 6);
+const sortedUpcomingBuffer = sortedUpcomingAll.slice(0, 100).map(item => ({
+  ts: item.timestamp,
+  dateTime: `${item.game.date} • ${formatEtTime(item.game.iso, item.game.time)}`,
+  net: item.game.netEN || 'Sportsnet',
+  title: `${item.awayName} @ ${item.homeName}`,
+  venue: item.game.venue || '',
+  teamDir: item.primaryTeamDir,
+  teamName: item.primaryTeamName,
+  gameUrl: item.gameUrl
+}));
+
+const splashUpcomingHtml = sortedUpcomingStatic.map(item => `
   <div class="matchup-card bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition flex flex-col justify-between gap-3" data-timestamp="${item.timestamp}">
     <div>
       <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
@@ -177,6 +188,8 @@ const splashUpcomingHtml = sortedUpcoming.map(item => `
     </div>
   </div>
 `).join('\n');
+
+const splashUpcomingJson = JSON.stringify(sortedUpcomingBuffer).replace(/<\//g, '<\\/');
 
 const splashUsTeamsInCaHtml = all32CaTeams
   .filter(t => t.country === 'US')
@@ -209,6 +222,7 @@ const splashNavTeamLinksHtml = [...all32CaTeams]
 let splashHtml = fs.readFileSync('templates/splash.html', 'utf-8');
 splashHtml = splashHtml.replace(/\{\{SPLASH_NAV_TEAM_LINKS\}\}/g, splashNavTeamLinksHtml);
 splashHtml = splashHtml.replace(/\{\{SPLASH_UPCOMING_MATCHUPS_HTML\}\}/g, splashUpcomingHtml);
+splashHtml = splashHtml.replace(/\{\{SPLASH_UPCOMING_MATCHUPS_JSON\}\}/g, splashUpcomingJson);
 splashHtml = splashHtml.replace(/\{\{SPLASH_US_TEAMS_IN_CA_HTML\}\}/g, splashUsTeamsInCaHtml);
 fs.writeFileSync(path.join(BUILD_DIR, 'index.html'), splashHtml);
 fs.copyFileSync(path.join(__dirname, '../manifest.json'), path.join(BUILD_DIR, 'manifest.json'));

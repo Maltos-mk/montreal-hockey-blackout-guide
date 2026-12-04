@@ -327,6 +327,39 @@ test('Homepage displays upcoming Canadian matchup cards', async ({ page }) => {
   await expect(cards.first()).toBeVisible();
 });
 
+test('Homepage rolls over expired matchups when tab stays open or resumes', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+
+  const cards = page.locator('section[data-section="upcoming-matchups"] .matchup-card');
+  const initialCount = await cards.count();
+  expect(initialCount).toBe(6);
+
+  const initialTimestamps = await cards.evaluateAll(els =>
+    els.map(el => parseInt(el.getAttribute('data-timestamp'), 10))
+  );
+  const firstTs = initialTimestamps[0];
+  expect(firstTs).toBeGreaterThan(0);
+
+  // Advance clock 4 hours past the earliest visible game (beyond 3.5h expiry)
+  const afterExpiryMs = firstTs + 4 * 60 * 60 * 1000;
+  await page.clock.setFixedTime(afterExpiryMs);
+  await page.evaluate(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+
+  const updatedTimestamps = await cards.evaluateAll(els =>
+    els.map(el => parseInt(el.getAttribute('data-timestamp'), 10))
+  );
+
+  // Expired card(s) must be gone and replaced with fresh upcoming games from the buffer
+  expect(updatedTimestamps).not.toContain(firstTs);
+  expect(updatedTimestamps.length).toBe(6);
+  for (const ts of updatedTimestamps) {
+    expect(afterExpiryMs - ts).toBeLessThanOrEqual(3.5 * 60 * 60 * 1000);
+  }
+});
+
 
 
 

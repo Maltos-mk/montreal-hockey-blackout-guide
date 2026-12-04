@@ -5,7 +5,8 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 9 * * *' # Daily 9am UTC (5am ET) rebuild to keep upcoming matchups fresh
+    - cron: '17 9 * * *'  # Daily 09:17 UTC (4:17am EST / 5:17am EDT) off-minute rebuild to avoid GitHub top-of-hour cron delays
+    - cron: '17 15 * * *' # Mid-morning 15:17 UTC safety rebuild in case the early slot is delayed or skipped
   workflow_dispatch:
 
 permissions:
