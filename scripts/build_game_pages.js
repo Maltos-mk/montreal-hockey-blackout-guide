@@ -166,6 +166,39 @@ uniqueGames.forEach(({ game: g, primaryTeamId, homeTeamId, awayTeamId, datePrefi
   const now = new Date();
   const daysDiff = (now - gameDate) / (1000 * 60 * 60 * 24);
 
+  // Legacy redirect for pre-Nov-23 late-night games previously built under UTC date instead of America/Toronto date
+  const utcDate = !Number.isNaN(gameDate.getTime()) ? gameDate.toISOString().split('T')[0] : datePrefix;
+  if (utcDate && utcDate !== datePrefix) {
+    const utcTargetUrl = daysDiff > POST_GAME_RETENTION_DAYS
+      ? `https://hockeyblackouts.ca/${primaryCanadian.dir}/`
+      : canonicalUrl;
+    const utcDirPath = path.join(GAMES_DIR, utcDate, gameSlug);
+    if (!fs.existsSync(utcDirPath)) {
+      fs.mkdirSync(utcDirPath, { recursive: true });
+    }
+    const utcRedirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to ${awayTeam.city} vs ${homeTeam.city} Broadcast Guide</title>
+  <meta name="description" content="Redirecting to official broadcast and blackout schedule for ${awayTeam.city} vs ${homeTeam.city}.">
+  <meta http-equiv="refresh" content="0; url=${utcTargetUrl}">
+  <link rel="canonical" href="${utcTargetUrl}">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:image" content="https://hockeyblackouts.ca/og/teams/${primaryCanadian.dir}.png">
+  <meta property="twitter:image" content="https://hockeyblackouts.ca/og/teams/${primaryCanadian.dir}.png">
+  <script>
+    window.location.replace("${utcTargetUrl}" + window.location.search + window.location.hash);
+  </script>
+</head>
+<body class="bg-slate-950 text-white font-sans p-8 text-center">
+  <h1 class="text-xl font-bold mb-2">Redirecting to ${awayTeam.city} vs ${homeTeam.city} Broadcast Guide</h1>
+  <p class="text-slate-400">Redirecting to <a href="${utcTargetUrl}" class="text-rose-400 underline font-bold">${awayTeam.city} vs ${homeTeam.city} Broadcast Guide</a>...</p>
+</body>
+</html>`;
+    fs.writeFileSync(path.join(utcDirPath, 'index.html'), utcRedirectHtml);
+  }
+
   if (daysDiff > POST_GAME_RETENTION_DAYS) {
     const redirectHtml = `<!DOCTYPE html>
 <html lang="en">
