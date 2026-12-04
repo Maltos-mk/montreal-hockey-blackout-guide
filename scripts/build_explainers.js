@@ -295,7 +295,7 @@ const snBodyHtml = `
         <strong>Sportsnet+ Standard</strong> ($19.99/mo) is a digital streaming alternative to a basic Sportsnet cable channel package. It strictly enforces local broadcast territory walls:
       </p>
       <ul class="space-y-2 text-xs text-slate-300">
-        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>National Broadcasts:</strong> Unlocks all Saturday night national games and Sportsnet+ national streaming exclusives coast-to-coast.</span></li>
+        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>National Broadcasts &amp; Monday Night Hockey:</strong> Unlocks Sportsnet's 550+ national games (including <em>Saturday Night Hockey</em>) plus <em>Monday Night Hockey</em> streaming exclusives coast-to-coast. (Cable subscribers outside Rogers/Shaw Direct need a $12.99/mo TV-provider add-on in the Sportsnet+ app for Monday exclusives.)</span></li>
         <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>In-Market Sportsnet Teams:</strong> Unlocks regional games ONLY if you live inside the home territory of a Sportsnet-carried team (Vancouver, Calgary, Edmonton, or Toronto's Sportsnet Ontario half).</span></li>
         <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-amber-400 mt-1"></i><span><strong>Out-of-Market Blackouts:</strong> Locks you out of regional games for teams outside your physical province.</span></li>
         <li class="flex items-start gap-2"><i class="fa-solid fa-ban text-rose-400 mt-1"></i><span><strong>The In-Market TSN Trap:</strong> Does NOT include in-market regional games carried by TSN (Montreal TSN2, Ottawa TSN5, Winnipeg TSN3, or Toronto's 26 TSN4 games).</span></li>
@@ -312,9 +312,9 @@ const snBodyHtml = `
       </p>
       <ul class="space-y-2 text-xs text-slate-300">
         <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>Bypasses Out-of-Market Blackouts:</strong> Streams over 1,000 out-of-market regional games across Canada—even when the game is carried on TSN or RDS in its home market (e.g., watching Habs, Sens, or regional Leafs games from Alberta or BC).</span></li>
-        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>Includes All Standard Content:</strong> Includes every national Sportsnet broadcast and all Stanley Cup Playoff games.</span></li>
+        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1"></i><span><strong>Includes All Standard Content:</strong> Includes every national Sportsnet broadcast (including <em>Saturday Night Hockey</em> and <em>Monday Night Hockey</em>) plus every Sportsnet Stanley Cup Playoff series (Conference Finals, Stanley Cup Final, and all early-round series not exclusive to Amazon Prime Video).</span></li>
         <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i><span><strong>The In-Market TSN Catch:</strong> If you live <em>inside</em> the home territory of a TSN team (like living in Ottawa for the Senators or Winnipeg for the Jets), local TSN regional games are still blacked out on Sportsnet+ Premium to protect TSN's local territory rights.</span></li>
-        <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i><span><strong>Prime Exclusives Excluded:</strong> National Wednesday games exclusive to Amazon Prime Video require a separate Prime membership.</span></li>
+        <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i><span><strong>Prime Exclusives Excluded:</strong> National Wednesday Night Hockey games—plus two First Round and one Second Round 2027 Stanley Cup Playoff series—stream exclusively on Amazon Prime Video and require a separate Prime membership.</span></li>
       </ul>
     </div>
   </section>
@@ -504,7 +504,7 @@ const primeBodyHtml = `
       </div>
       <h2 class="text-lg font-bold text-white">Zero Regional Blackouts Anywhere in Canada</h2>
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-        Every game in the Amazon Prime national package clears coast-to-coast across all 10 provinces and 3 territories. These broadcasts do not air on traditional Sportsnet or TSN cable channels in English, but stream included with any standard Amazon Prime membership.
+        Every game in the Amazon Prime national package clears coast-to-coast across all 10 provinces and 3 territories in both English and French. For 2026–27, Prime Video holds exclusive Canadian rights to <em>Wednesday Night Hockey</em> regular-season games plus two First Round and one Second Round 2027 Stanley Cup Playoff series—all included with any standard Amazon Prime membership.
       </p>
     </div>
     <a href="https://www.amazon.ca/tryprimefree?tag=maltos-20" data-umami-event="amazon-prime-click" target="_blank" rel="sponsored noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-md transition whitespace-nowrap flex items-center gap-1.5 shrink-0">
@@ -1638,7 +1638,7 @@ writeExplainerPage({
     },
     {
       q: 'Does TSN broadcast any national NHL games or Stanley Cup Playoff games?',
-      aPlain: 'No. In English, national broadcast rights (including Saturday night Hockey Night in Canada and the entire Stanley Cup Playoffs) belong exclusively to Rogers Sportsnet, while Wednesday night national regular-season games stream on Amazon Prime Video. Every single NHL game shown on TSN is a regional broadcast.'
+      aPlain: 'No. In English, national broadcast rights (including Saturday Night Hockey, Monday Night Hockey on Sportsnet+, and the majority of the Stanley Cup Playoffs) belong to Rogers Sportsnet, while Wednesday Night Hockey—plus two First Round and one Second Round playoff series—stream exclusively on Amazon Prime Video. Every single NHL game shown on TSN is a regional broadcast.'
     },
     {
       q: 'Why are Winnipeg Jets games blacked out on TSN3 in Ontario and Western Canada?',

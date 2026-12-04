@@ -157,6 +157,15 @@ function validateHtml(filePath, site = 'ca') {
     }
   }
 
+  if (!isUsTeamPage && !isRedirect) {
+    if (/Hockey Night in Canada/i.test(content)) {
+      errors.push('Outdated 2026-27 branding: replace "Hockey Night in Canada" with "Saturday Night Hockey" (Sportsnet).');
+    }
+    if (/all Stanley Cup Playoff games|entire Stanley Cup Playoffs/i.test(content)) {
+      errors.push('Outdated 2026-27 playoff rights claim: Amazon Prime Video holds exclusive Canadian rights to 2 First Round and 1 Second Round series.');
+    }
+  }
+
   if (isUsTeamPage && !isRedirect) {
     if (filePath === path.join(siteRoot, 'index.html')) {
       if (!content.includes('"@type": "WebSite"') || !content.includes('"@type": "Organization"')) {
