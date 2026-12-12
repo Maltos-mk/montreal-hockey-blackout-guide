@@ -48,7 +48,7 @@
       "description": "Why is your NHL game blacked out tonight? Run our instant diagnostic to detect false ISP glitches vs. regional broadcast walls across all Canadian teams.",
       "url": "https://hockeyblackouts.ca/how-blackouts-work/",
       "datePublished": "2026-10-01",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "HockeyBlackouts.ca",
@@ -620,7 +620,7 @@
     if (!btn) return;
 
     var detectedData = null;
-    var UPCOMING_MATCHES = {"MTL":{"id":"MTL","name":"Montreal Canadiens","nickname":"Habs","dir":"montreal","primaryColor":"#AF1E2D","date":"Sat, Dec 12, 2026","time":"1:00 PM","vs":"@ Blue Jackets","opp":"CBJ","oppName":"Columbus Blue Jackets","venue":"Nationwide Arena","netEN":"TSN2","netFR":"RDS","typeEN":"regional","isToday":false},"OTT":{"id":"OTT","name":"Ottawa Senators","nickname":"Sens","dir":"ottawa","primaryColor":"#c52032","date":"Sat Dec 12 2026","time":"7:00 PM","vs":"vs Oilers","opp":"EDM","oppName":"Edmonton Oilers","venue":"Canadian Tire Centre","netEN":"Sportsnet","netFR":"TVA Sports","typeEN":"national","isToday":false},"TOR":{"id":"TOR","name":"Toronto Maple Leafs","nickname":"Leafs","dir":"toronto","primaryColor":"#00205B","date":"Sat, Dec 12, 2026","time":"7:00 PM","vs":"vs Golden Knights","opp":"VGK","oppName":"Vegas Golden Knights","venue":"Scotiabank Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":false},"WPG":{"id":"WPG","name":"Winnipeg Jets","nickname":"Jets","dir":"winnipeg","primaryColor":"#041E42","date":"Sat Dec 12 2026","time":"3:30 PM","vs":"@ Wild","opp":"MIN","oppName":"Minnesota Wild","venue":"Grand Casino Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":false},"EDM":{"id":"EDM","name":"Edmonton Oilers","nickname":"Oilers","dir":"edmonton","primaryColor":"#041E42","date":"Sat Dec 12 2026","time":"7:00 PM","vs":"@ Senators","opp":"OTT","oppName":"Ottawa Senators","venue":"Canadian Tire Centre","netEN":"Sportsnet","netFR":"TVA Sports","typeEN":"national","isToday":false},"CGY":{"id":"CGY","name":"Calgary Flames","nickname":"Flames","dir":"calgary","primaryColor":"#C8102E","date":"Fri Dec 11 2026","time":"7:00 PM","vs":"@ Flyers","opp":"PHI","oppName":"Philadelphia Flyers","venue":"Xfinity Mobile Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":false},"VAN":{"id":"VAN","name":"Vancouver Canucks","nickname":"Canucks","dir":"vancouver","primaryColor":"#00205B","date":"Sat Dec 12 2026","time":"10:00 PM","vs":"@ Kings","opp":"LAK","oppName":"Los Angeles Kings","venue":"Crypto.com Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":false}};
+    var UPCOMING_MATCHES = {"MTL":{"id":"MTL","name":"Montreal Canadiens","nickname":"Habs","dir":"montreal","primaryColor":"#AF1E2D","date":"Sat, Dec 12, 2026","time":"1:00 PM","vs":"@ Blue Jackets","opp":"CBJ","oppName":"Columbus Blue Jackets","venue":"Nationwide Arena","netEN":"TSN2","netFR":"RDS","typeEN":"regional","isToday":true},"OTT":{"id":"OTT","name":"Ottawa Senators","nickname":"Sens","dir":"ottawa","primaryColor":"#c52032","date":"Sat Dec 12 2026","time":"7:00 PM","vs":"vs Oilers","opp":"EDM","oppName":"Edmonton Oilers","venue":"Canadian Tire Centre","netEN":"Sportsnet","netFR":"TVA Sports","typeEN":"national","isToday":false},"TOR":{"id":"TOR","name":"Toronto Maple Leafs","nickname":"Leafs","dir":"toronto","primaryColor":"#00205B","date":"Sat, Dec 12, 2026","time":"7:00 PM","vs":"vs Golden Knights","opp":"VGK","oppName":"Vegas Golden Knights","venue":"Scotiabank Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":true},"WPG":{"id":"WPG","name":"Winnipeg Jets","nickname":"Jets","dir":"winnipeg","primaryColor":"#041E42","date":"Sat Dec 12 2026","time":"3:30 PM","vs":"@ Wild","opp":"MIN","oppName":"Minnesota Wild","venue":"Grand Casino Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":true},"EDM":{"id":"EDM","name":"Edmonton Oilers","nickname":"Oilers","dir":"edmonton","primaryColor":"#041E42","date":"Sat Dec 12 2026","time":"7:00 PM","vs":"@ Senators","opp":"OTT","oppName":"Ottawa Senators","venue":"Canadian Tire Centre","netEN":"Sportsnet","netFR":"TVA Sports","typeEN":"national","isToday":false},"CGY":{"id":"CGY","name":"Calgary Flames","nickname":"Flames","dir":"calgary","primaryColor":"#C8102E","date":"Fri Dec 11 2026","time":"7:00 PM","vs":"@ Flyers","opp":"PHI","oppName":"Philadelphia Flyers","venue":"Xfinity Mobile Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":true},"VAN":{"id":"VAN","name":"Vancouver Canucks","nickname":"Canucks","dir":"vancouver","primaryColor":"#00205B","date":"Sat Dec 12 2026","time":"10:00 PM","vs":"@ Kings","opp":"LAK","oppName":"Los Angeles Kings","venue":"Crypto.com Arena","netEN":"Sportsnet","netFR":"—","typeEN":"national","isToday":false}};
 
     var TEAM_DATA = {
       'MTL': {
@@ -1080,11 +1080,10 @@
   <!-- Footer with Disclaimer -->
   <footer class="border-t border-white/10 bg-slate-900 py-8 text-center text-xs text-slate-400 mt-12">
     <div class="max-w-4xl mx-auto px-4 space-y-4">
-      <div class="inline-flex items-center gap-2 p-2 px-4 rounded-2xl bg-slate-800 text-slate-300 border border-slate-700">
-        <i class="fa-solid fa-mug-hot text-amber-500"></i>
-        <span>Independent, fast, and 100% ad-free.</span>
-        <a href="https://ko-fi.com/maltosmk" data-umami-event="kofi-click" target="_blank" rel="noopener" class="font-bold text-amber-400 hover:underline ml-1">
-          Support HockeyBlackouts.ca on Ko-fi &rarr;
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 p-2 px-4 rounded-2xl bg-slate-800 text-slate-300 border border-slate-700">
+        <span>HockeyBlackouts.ca is an independent, ad-free project.</span>
+        <a href="https://ko-fi.com/maltosmk" id="kofiFooterBtn" data-umami-event="kofi-click" target="_blank" rel="noopener" class="font-bold text-blue-400 hover:underline ml-1">
+          Help cover project costs on Ko-fi &rarr;
         </a>
       </div>
 

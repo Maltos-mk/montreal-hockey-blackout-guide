@@ -78,7 +78,7 @@
     "@type": "WebPage",
     "name": "Utah Mammoth Hockey Broadcast & Blackout Guide",
     "url": "https://hockeyblackouts.ca/utah-mammoth/",
-    "dateModified": "2026-12-11",
+    "dateModified": "2026-12-12",
     "description": "Interactive broadcast schedule and regional blackout calculator for Utah Mammoth hockey games across Sportsnet, TSN, TVA Sports, and Prime Video."
   }
   </script>
@@ -175,8 +175,8 @@
   </style>
 
   <!-- Precompiled Tailwind CSS & Application CSS -->
-  <link rel="stylesheet" href="/shared/tailwind.min.css?v=1796974710754">
-  <link rel="stylesheet" href="/shared/app.css?v=1796974710754">
+  <link rel="stylesheet" href="/shared/tailwind.min.css?v=1797033749194">
+  <link rel="stylesheet" href="/shared/app.css?v=1797033749194">
 
 
   <script>
@@ -345,22 +345,13 @@
               </div>
             </label>
 
-            <!-- Amazon Prime Video with Affiliate Tracking Link -->
-            <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition flex flex-col justify-between gap-1">
-              <label class="flex items-center space-x-3 cursor-pointer">
-                <input type="checkbox" id="sub_prime" class="rounded border-slate-300 text-teamSecondary focus:ring-teamSecondary h-4 w-4">
-                <div class="flex-1">
-                  <p class="text-sm font-semibold">Amazon Prime Video</p>
-                  <p class="text-[11px] text-slate-600 dark:text-slate-300">National Wednesday Night Hockey feeds</p>
-                </div>
-              </label>
-              <div class="text-[11px] pl-7 pt-1">
-                <a href="https://www.amazon.ca/tryprimefree?tag=maltos-20" data-umami-event="amazon-prime-click" target="_blank" rel="sponsored noopener noreferrer" class="font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 w-fit">
-                  <span>Need Prime? Try 30-Day Free Trial</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-                </a>
+            <label class="sub-item flex items-center space-x-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition">
+              <input type="checkbox" id="sub_prime" class="rounded border-slate-300 text-teamSecondary focus:ring-teamSecondary h-4 w-4">
+              <div class="flex-1">
+                <p class="text-sm font-semibold">Amazon Prime Video</p>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300">National Wednesday Night Hockey feeds</p>
               </div>
-            </div>
+            </label>
 
             
 
@@ -475,12 +466,6 @@
               </p>
             </div>
           </div>
-        </div>
-
-        <!-- Post-Value Support Callout -->
-        <div id="kofiCalloutBox" class="mt-4 p-4 bg-amber-50 dark:bg-amber-500/10 rounded-2xl border border-amber-100 dark:border-amber-500/20 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-sm text-amber-900 dark:text-amber-200/80">
-          <span id="kofiCalloutText">Did this save you a headache tonight? Buy me a coffee to help keep it running.</span>
-          <a href="https://ko-fi.com/maltosmk" id="kofiCalloutBtn" data-umami-event="kofi-click" data-umami-event-variant="control" target="_blank" rel="noopener" class="font-bold px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-xl shadow-sm transition flex items-center gap-1.5 whitespace-nowrap"><i id="kofiCalloutIcon" class="fa-solid fa-mug-hot"></i> <span id="kofiCalloutBtnText">Tip $3</span></a>
         </div>
 
         <!-- Persistent PWA Install Banner -->
@@ -1456,12 +1441,11 @@ Requires Sportsnet (Cable or Stream)
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500">
     <div class="max-w-4xl mx-auto px-4 space-y-4">
       
-      <!-- Community Support Link -->
-      <div class="inline-flex items-center gap-2 p-2 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-        <i class="fa-solid fa-mug-hot text-amber-500"></i>
-        <span>Found this Utah Mammoth guide helpful?</span>
-        <a href="https://ko-fi.com/maltosmk" id="kofiFooterBtn" data-umami-event="kofi-click" data-umami-event-variant="control" target="_blank" rel="noopener" class="font-bold text-blue-600 dark:text-blue-400 hover:underline ml-1">
-          Support HockeyBlackouts.ca on Ko-fi &rarr;
+      <!-- Project Hosting Support Link -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 p-2 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+        <span>HockeyBlackouts.ca is an independent, ad-free project.</span>
+        <a href="https://ko-fi.com/maltosmk" id="kofiFooterBtn" data-umami-event="kofi-click" target="_blank" rel="noopener" class="font-bold text-blue-600 dark:text-blue-400 hover:underline ml-1">
+          Help cover project costs on Ko-fi &rarr;
         </a>
       </div>
 
@@ -1566,9 +1550,9 @@ Requires Sportsnet (Cable or Stream)
   </div>
 
   <script>
-  window.TEAM_DATA_URL = "data.json?v=1796974710754";
+  window.TEAM_DATA_URL = "data.json?v=1797033749194";
 </script>
-<script defer src="../shared/app.js?v=1796974710754"></script>
+<script defer src="../shared/app.js?v=1797033749194"></script>
 
 </body>
 </html>

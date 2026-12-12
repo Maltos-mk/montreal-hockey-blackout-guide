@@ -364,7 +364,7 @@
     </section>
 
     <!-- Fallback Utility & Legal Options Grid -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <!-- Card 1: Official Radio Fallback -->
       <div class="bg-slate-900 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
         <div class="space-y-1">
@@ -390,20 +390,6 @@
           <p class="text-xs text-slate-400 leading-snug">Official streaming home for regional & national games in Canada.</p>
         </div>
         <a href="https://www.sportsnetplus.ca/" data-umami-event="stream-referral-click" data-umami-event-provider="sportsnet" target="_blank" rel="noopener noreferrer" class="w-fit text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 transition"><span>Visit Sportsnet+</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
-      </div>
-
-      <!-- Card 3: Support Independent Tool -->
-      <div id="gameKofiCard" class="bg-slate-900 border border-white/10 rounded-xl p-4 flex flex-col justify-between space-y-3">
-        <div class="space-y-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <i class="fa-solid fa-shield-halved"></i> Independent Fan Tool
-          </div>
-          <p id="gameKofiTitle" class="text-sm font-bold text-white">Fast & Ad-Free</p>
-          <p id="gameKofiDesc" class="text-xs text-slate-400 leading-snug">Built out of frustration with regional blackouts. No ads, no tracking bloat, zero sponsor popups.</p>
-        </div>
-        <a href="https://ko-fi.com/maltosmk" id="gameKofiBtn" data-umami-event="kofi-click" data-umami-event-variant="control" target="_blank" rel="noopener" class="w-fit text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition">
-          <span id="gameKofiBtnText">Support HockeyBlackouts.ca on Ko-fi &rarr;</span>
-        </a>
       </div>
     </section>
 
@@ -459,6 +445,12 @@
   <!-- Footer with Disclaimer -->
   <footer class="border-t border-white/10 bg-slate-900 py-8 text-center text-xs text-slate-400 mt-12">
     <div class="max-w-4xl mx-auto px-4 space-y-4">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 p-2 px-4 rounded-2xl bg-slate-800 text-slate-300 border border-slate-700">
+        <span>HockeyBlackouts.ca is an independent, ad-free project.</span>
+        <a href="https://ko-fi.com/maltosmk" id="kofiFooterBtn" data-umami-event="kofi-click" target="_blank" rel="noopener" class="font-bold text-blue-400 hover:underline ml-1">
+          Help cover project costs on Ko-fi &rarr;
+        </a>
+      </div>
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs pb-1">
         <a href="https://hockeyblackouts.ca/sportsnet-plus-blackout-rules/" class="px-2.5 py-1 rounded-full bg-slate-950 text-slate-300 hover:text-white border border-white/10 transition">Sportsnet+ Blackout Rules</a>
         <a href="https://hockeyblackouts.ca/tsn-hockey-blackout-rules/" class="px-2.5 py-1 rounded-full bg-slate-950 text-slate-300 hover:text-white border border-white/10 transition">TSN Blackout Rules</a>
@@ -573,36 +565,6 @@
         else if (tz.includes('Halifax') || tz.includes('St_Johns')) setGameRegion('on_east_qc_atl');
         else setGameRegion('on_west');
       }
-
-      // Apply Ko-fi multivariate variant
-      try {
-        const variantKeys = ['control', 'anti_gambling', 'telecom_spite', 'swear_jar'];
-        let vKey = localStorage.getItem('hb_kofi_variant');
-        if (!vKey || !variantKeys.includes(vKey)) {
-          vKey = variantKeys[Math.floor(Math.random() * variantKeys.length)];
-          localStorage.setItem('hb_kofi_variant', vKey);
-        }
-        const gBtn = document.getElementById('gameKofiBtn');
-        const gTitle = document.getElementById('gameKofiTitle');
-        const gDesc = document.getElementById('gameKofiDesc');
-        const gBtnText = document.getElementById('gameKofiBtnText');
-        if (gBtn && gBtnText) {
-          gBtn.setAttribute('data-umami-event-variant', vKey);
-          if (vKey === 'anti_gambling') {
-            if (gTitle) gTitle.textContent = 'Zero Gambling Ads';
-            if (gDesc) gDesc.textContent = 'Zero sports betting banners, zero auto-play video popups. Help keep this site independent.';
-            gBtnText.innerHTML = 'Buy the Dev a $3 Beer &rarr;';
-          } else if (vKey === 'telecom_spite') {
-            if (gTitle) gTitle.textContent = 'Telecom Sanity Check';
-            if (gDesc) gDesc.textContent = 'Built by one fan because four streaming subscriptions still shouldn’t leave you blacked out.';
-            gBtnText.innerHTML = 'Chip in $3 on Ko-fi &rarr;';
-          } else if (vKey === 'swear_jar') {
-            if (gTitle) gTitle.textContent = 'The Blackout Swear Jar';
-            if (gDesc) gDesc.textContent = 'Saved you ten minutes of yelling at your TV remote? Help fund another season of blackout tracking.';
-            gBtnText.innerHTML = 'Pay the $3 Fine &rarr;';
-          }
-        }
-      } catch(e) {}
     });
   </script>
 </body>
