@@ -454,7 +454,7 @@ uniqueGames.forEach(({ game: g, primaryTeamId, homeTeamId, awayTeamId, datePrefi
   if (isPrime) {
     streamingProviderName = 'Amazon Prime Video';
     streamingDescription = 'Exclusive national broadcast for Prime Wednesday Night Hockey.';
-    streamingActionLink = '<a href="https://www.amazon.ca/tryprimefree?tag=maltos-20" data-umami-event="amazon-prime-click" target="_blank" rel="sponsored noopener noreferrer" class="w-fit text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 transition"><span>Try Prime 30-Day Free Trial</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>';
+    streamingActionLink = '<a href="https://www.primevideo.com/" data-umami-event="stream-referral-click" data-umami-event-provider="prime" target="_blank" rel="noopener noreferrer" class="w-fit text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 transition"><span>Visit Prime Video</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>';
   } else if (g.netEN && g.netEN.includes('TSN') && !isNational) {
     streamingProviderName = 'TSN+';
     streamingDescription = 'Official streaming home for regional coverage in this broadcast territory.';

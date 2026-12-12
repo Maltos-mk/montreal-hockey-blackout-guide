@@ -168,7 +168,7 @@ test('Edmonton: Sportsnet+ Premium + Prime yields 84/84 in Alberta and auto-incl
   expect(parseInt(centreIceCount.trim(), 10)).toBeLessThan(84);
 });
 
-test('Ko-fi multivariate testing: assigns variant, persists in localStorage, updates UI copy, and does not misfire Umami events on load', async ({ page }) => {
+test('Project showcase monetization cleanup: no Amazon affiliate or in-page Ko-fi callouts, footer Ko-fi link only, and no Umami misfires on load', async ({ page }) => {
   await page.addInitScript(() => {
     window.__umamiCalls = [];
     window.umami = {
@@ -179,45 +179,33 @@ test('Ko-fi multivariate testing: assigns variant, persists in localStorage, upd
   });
 
   await page.goto('/toronto/');
-  await page.waitForSelector('#kofiCalloutBox');
+  await page.waitForSelector('#kofiFooterBtn');
 
-  // Verify no automatic kofi-impression or kofi-click events fired on page load
+  // Verify no automatic Umami events fired on page load
   const loadCalls = await page.evaluate(() => window.__umamiCalls);
   expect(loadCalls).toEqual([]);
 
-  // Verify no duplicate manual click binding is attached to [data-umami-event] elements
-  const isManualBound = await page.locator('#kofiCalloutBtn').evaluate(el => el.dataset.umamiBound);
+  // Verify in-page Ko-fi callout and Amazon affiliate links are removed
+  await expect(page.locator('#kofiCalloutBox')).toHaveCount(0);
+  await expect(page.locator('a[href*="tag=maltos-20"]')).toHaveCount(0);
+
+  // Verify footer Ko-fi link is clean and has no duplicate manual binding
+  const footerBtn = page.locator('#kofiFooterBtn');
+  expect(await footerBtn.getAttribute('data-umami-event')).toBe('kofi-click');
+  const isManualBound = await footerBtn.evaluate(el => el.dataset.umamiBound);
   expect(isManualBound).toBeUndefined();
+  expect((await footerBtn.textContent()).trim()).toContain('Help cover project costs on Ko-fi');
 
-  // Verify variant was assigned and stored
-  const assignedVariant = await page.evaluate(() => localStorage.getItem('hb_kofi_variant'));
-  expect(['control', 'anti_gambling', 'telecom_spite', 'swear_jar']).toContain(assignedVariant);
-
-  const btnVariant = await page.locator('#kofiCalloutBtn').getAttribute('data-umami-event-variant');
-  expect(btnVariant).toBe(assignedVariant);
-
-  // Test deterministic override for anti-gambling variant
-  await page.evaluate(() => localStorage.setItem('hb_kofi_variant', 'anti_gambling'));
-  await page.reload();
-  await page.waitForSelector('#kofiCalloutBox');
-
-  const btnText = await page.locator('#kofiCalloutBtnText').textContent();
-  expect(btnText.trim()).toBe('Buy the Dev a $3 Beer');
-  const copyText = await page.locator('#kofiCalloutText').textContent();
-  expect(copyText).toContain('Zero gambling ads');
-
-  // Navigate to an active upcoming game page and confirm variant consistency
+  // Navigate to an active upcoming game page and confirm in-page Ko-fi card is removed and footer link exists
   const activeGameHref = await page.locator('a[href^="/game/"]').first().getAttribute('href');
   expect(activeGameHref).toBeTruthy();
   await page.goto(activeGameHref);
-  await page.waitForSelector('#gameKofiCard');
-  const gameBtnVariant = await page.locator('#gameKofiBtn').getAttribute('data-umami-event-variant');
-  expect(gameBtnVariant).toBe('anti_gambling');
-  const gameBtnText = await page.locator('#gameKofiBtnText').textContent();
-  expect(gameBtnText).toContain('Buy the Dev a $3 Beer');
+  await page.waitForSelector('#kofiFooterBtn');
+  await expect(page.locator('#gameKofiCard')).toHaveCount(0);
+  await expect(page.locator('a[href*="tag=maltos-20"]')).toHaveCount(0);
 });
 
-test('French Montreal Hub (/fr/montreal/): renders 100% French UI, schedule, reasons, and Ko-fi variants with zero English leaks', async ({ page }) => {
+test('French Montreal Hub (/fr/montreal/): renders 100% French UI, schedule, reasons, and footer Ko-fi link with zero English leaks', async ({ page }) => {
   await page.goto('/fr/montreal/');
   await page.waitForSelector('#scheduleTableBody');
 
@@ -246,11 +234,9 @@ test('French Montreal Hub (/fr/montreal/): renders 100% French UI, schedule, rea
   expect(oomTableText).toContain('Blackout');
   expect(oomTableText).not.toContain('Blacked Out');
 
-  // Verify French Ko-fi variant copy
-  await page.evaluate(() => localStorage.setItem('hb_kofi_variant', 'anti_gambling'));
-  await page.reload();
-  await page.waitForSelector('#kofiCalloutBox');
-  expect((await page.locator('#kofiCalloutBtnText').textContent()).trim()).toBe('Payer une bière au dev (3 $)');
+  // Verify in-page Ko-fi callout is removed and French footer link is present
+  await expect(page.locator('#kofiCalloutBox')).toHaveCount(0);
+  expect((await page.locator('#kofiFooterBtn').textContent()).trim()).toContain('Aider à couvrir les frais du projet sur Ko-fi');
 });
 
 test('How Blackouts Work: Diagnostic tool awaits user click, updates territory on change, and detects match/mismatch', async ({ page }) => {

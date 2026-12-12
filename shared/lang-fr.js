@@ -156,14 +156,6 @@
     '{0}_Schedule.pdf': '{0}_Horaire.pdf'
   };
 
-  // Ko-fi copy (kept next to the other French copy so it is reviewed together).
-  var kofi = {
-    control: { copy: 'Cette page vous a évité un mal de tête ce soir? Offrez-moi un café pour la garder en ligne.', cta: 'Un café, 3 $' },
-    anti_gambling: { copy: 'Zéro pop-up. Zéro vidéo qui part toute seule. Zéro pub de paris avant la mise au jeu. Aidez-moi à garder ce site indépendant.', cta: 'Payer une bière au dev (3 $)' },
-    telecom_spite: { copy: 'Trouver la chaîne d’un match ne devrait pas exiger un diplôme en droit et quatre abonnements. Aidez-moi à garder les lumières allumées.', cta: 'Donner 3 $' },
-    swear_jar: { copy: 'Dix minutes de moins à crier après la télécommande? Mettez 3 $ dans le pot à jurons pour que ça continue.', cta: 'Payer l’amende de 3 $' }
-  };
-
   // Blackout reasons produced by evaluateGame(). Order matters: specific rules first.
   // Each: [regex on the English reason, replacement function(match...)].
   var reasons = [
@@ -221,7 +213,6 @@
     regionDescriptions: REGION_DESCRIPTIONS,
     regionOptions: REGION_OPTIONS,
     strings: strings,
-    kofi: kofi,
     reasons: reasons,
     format: format,
     translateReason: translateReason,

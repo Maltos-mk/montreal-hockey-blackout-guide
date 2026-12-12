@@ -507,10 +507,6 @@ const primeBodyHtml = `
         Every game in the Amazon Prime national package clears coast-to-coast across all 10 provinces and 3 territories in both English and French. For 2026–27, Prime Video holds exclusive Canadian rights to <em>Wednesday Night Hockey</em> regular-season games plus two First Round and one Second Round 2027 Stanley Cup Playoff series—all included with any standard Amazon Prime membership.
       </p>
     </div>
-    <a href="https://www.amazon.ca/tryprimefree?tag=maltos-20" data-umami-event="amazon-prime-click" target="_blank" rel="sponsored noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-md transition whitespace-nowrap flex items-center gap-1.5 shrink-0">
-      <span>Start 30-Day Free Prime Trial</span>
-      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-    </a>
   </section>
 
   <section class="bg-slate-900 border border-white/10 rounded-2xl overflow-hidden shadow-xl">
