@@ -235,36 +235,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-12/columbus-vs-montreal/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-12/los-angeles-vs-vancouver/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-12/minnesota-vs-winnipeg/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-12/ottawa-vs-edmonton/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-12/toronto-vs-vegas/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://hockeyblackouts.ca/game/2026-12-13/toronto-vs-anaheim/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
@@ -446,6 +416,36 @@
   </url>
   <url>
     <loc>https://hockeyblackouts.ca/game/2026-12-26/montreal-vs-toronto/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-12/columbus-vs-montreal/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-12/los-angeles-vs-vancouver/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-12/minnesota-vs-winnipeg/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-12/ottawa-vs-edmonton/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-12/toronto-vs-vegas/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
