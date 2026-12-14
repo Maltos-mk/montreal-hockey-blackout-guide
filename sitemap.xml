@@ -235,12 +235,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://hockeyblackouts.ca/game/2026-12-13/toronto-vs-anaheim/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://hockeyblackouts.ca/game/2026-12-14/montreal-vs-edmonton/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
@@ -434,6 +428,12 @@
   </url>
   <url>
     <loc>https://hockeyblackouts.ca/game/2026-12-27/new-york-vs-ottawa/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hockeyblackouts.ca/game/2026-12-13/toronto-vs-anaheim/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
