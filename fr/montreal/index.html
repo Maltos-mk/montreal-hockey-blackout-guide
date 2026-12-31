@@ -181,8 +181,8 @@
   </style>
 
   <!-- Precompiled Tailwind CSS & Application CSS -->
-  <link rel="stylesheet" href="/shared/tailwind.min.css?v=1798737107601">
-  <link rel="stylesheet" href="/shared/app.css?v=1798737107601">
+  <link rel="stylesheet" href="/shared/tailwind.min.css?v=1798752343920">
+  <link rel="stylesheet" href="/shared/app.css?v=1798752343920">
 
   <script>
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1389,6 +1389,25 @@
       <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2 text-xs">
         <div>
           <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-teko text-base font-bold text-slate-600 dark:text-slate-300">#42</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Régional</span>
+          </div>
+          <a href="/game/2026-12-31/tampa-bay-vs-montreal/" class="font-bold text-sm text-slate-900 dark:text-white hover:text-teamPrimary transition flex items-center gap-1 group">
+            <span class="group-hover:underline">@ Lightning</span>
+            <i class="fa-solid fa-chevron-right text-[8px] text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+          </a>
+          <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">jeu. 31 déc. 2026</div>
+        </div>
+        <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300">RDS</span>
+          <a href="/game/2026-12-31/tampa-bay-vs-montreal/" class="text-[11px] font-semibold text-teamPrimary hover:underline flex items-center gap-1">
+            <span>Détails &rarr;</span>
+          </a>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2 text-xs">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1">
             <span class="font-teko text-base font-bold text-slate-600 dark:text-slate-300">#41</span>
             <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Régional</span>
           </div>
@@ -1420,25 +1439,6 @@
         <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
           <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300">RDS</span>
           <a href="/game/2026-12-27/montreal-vs-dallas/" class="text-[11px] font-semibold text-teamPrimary hover:underline flex items-center gap-1">
-            <span>Détails &rarr;</span>
-          </a>
-        </div>
-      </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2 text-xs">
-        <div>
-          <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="font-teko text-base font-bold text-slate-600 dark:text-slate-300">#39</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">National</span>
-          </div>
-          <a href="/game/2026-12-26/montreal-vs-toronto/" class="font-bold text-sm text-slate-900 dark:text-white hover:text-teamPrimary transition flex items-center gap-1 group">
-            <span class="group-hover:underline">vs Maple Leafs</span>
-            <i class="fa-solid fa-chevron-right text-[8px] text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
-          </a>
-          <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">sam. 26 déc. 2026</div>
-        </div>
-        <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
-          <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300">TVA Sports</span>
-          <a href="/game/2026-12-26/montreal-vs-toronto/" class="text-[11px] font-semibold text-teamPrimary hover:underline flex items-center gap-1">
             <span>Détails &rarr;</span>
           </a>
         </div>
@@ -1531,10 +1531,10 @@
   </div>
 
   <script>
-    window.TEAM_DATA_URL = "/montreal/data.json?v=1798737107601";
+    window.TEAM_DATA_URL = "/montreal/data.json?v=1798752343920";
   </script>
-  <script defer src="../../shared/lang-fr.js?v=1798737107601"></script>
-  <script defer src="../../shared/app.js?v=1798737107601"></script>
+  <script defer src="../../shared/lang-fr.js?v=1798752343920"></script>
+  <script defer src="../../shared/app.js?v=1798752343920"></script>
 
 </body>
 </html>
